@@ -2,6 +2,8 @@
 
 เว็บแอปช่วยอ่านหนังสือแบบไม่ติดมือถือ พักมือถือครบเวลาแล้วได้ปลาไปเลี้ยงในตู้อควาเรียม
 
+**เล่นได้ที่:** https://boonyakornlert.github.io/aquarium-focus/
+
 ## ฟีเจอร์
 
 - **จับเวลาพักมือถือ:** มีรอบ 10, 20, 30, 45, 60, 90 และ 120 นาที ยิ่งอ่านนานยิ่งได้ปลาเกรดสูง (D, C, C+, B, B+, A, S, SSR) และมีโอกาสได้ปลาซีเคร็ต
@@ -13,57 +15,8 @@
 - **เช็คอินรายวัน:** ครบ 7 วันติดได้ปลา SSR และมีภารกิจรายวัน
 - **เพลงโลไฟ:** แอปสร้างเพลงเองในเบราว์เซอร์ และเปิดไฟล์เพลงของตัวเองได้
 - **AI:** สรุปชีทเรียนจากข้อความ รูปถ่าย หรือ PDF พร้อมแบ่งเวลาอ่านแต่ละส่วน และช่วยจัดตารางอ่านหนังสือ
+- **ซิงก์ข้อมูล:** ล็อกอินด้วย Google แล้วเล่นต่อได้ทุกเครื่อง
 
-## ไฟล์ในโปรเจค
+## สร้างด้วย
 
-| ไฟล์ | หน้าที่ |
-|---|---|
-| `index.html` | ตัวแอปทั้งหมด |
-| `firebase-config.js` | ค่าตั้งค่า Firebase ของคุณ |
-| `firebase-adapter.js` | เชื่อมแอปกับ Firebase (Auth, Firestore, AI Logic) |
-| `firestore.rules` | กฎความปลอดภัยของฐานข้อมูล |
-| `firebase.json` | ใช้ถ้าจะ deploy ด้วย Firebase CLI |
-
-ถ้ายังไม่ได้ตั้งค่า Firebase แอปก็ยังใช้ได้ แต่ข้อมูลจะเก็บแค่ในเบราว์เซอร์เครื่องนั้น และฟีเจอร์ AI กับเยี่ยมชมเพื่อนจะปิดไว้
-
-## ตั้งค่า Firebase
-
-1. **สร้างโปรเจค:** เข้า [Firebase console](https://console.firebase.google.com) แล้วกด Create project
-2. **เพิ่มเว็บแอป:** ไปที่ Project settings, เลือก Your apps แล้วกดไอคอน `</>` คัดลอกค่า `firebaseConfig` มาใส่แทน `null` ใน `firebase-config.js`
-3. **เปิดการล็อกอิน:** ไปที่ Authentication แล้วเลือก Sign-in method
-   - เปิด **Anonymous** (ให้เริ่มเล่นได้ทันทีโดยไม่ต้องล็อกอิน)
-   - เปิด **Google** (ให้ซิงก์ข้อมูลข้ามเครื่องได้)
-   - ใน Authentication ไปที่ Settings แล้วเลือก Authorized domains เพิ่มโดเมน `ชื่อผู้ใช้.github.io`
-4. **สร้างฐานข้อมูล:** ไปที่ Firestore Database กด Create database เลือก Production mode จากนั้นเปิดแท็บ Rules วางเนื้อหาจาก `firestore.rules` แล้วกด Publish
-5. **เปิด AI:** ไปที่ AI Services แล้วเลือก AI Logic กด Get started และเลือก **Gemini Developer API** ซึ่งมีโควตาใช้ฟรี
-6. **ตั้งค่า App Check:** Firebase บังคับใช้ App Check กับ AI Logic
-   - สร้าง reCAPTCHA Enterprise key สำหรับโดเมนของคุณ
-   - ลงทะเบียน key นั้นใน Firebase แท็บ App Check
-   - นำ site key มาใส่ใน `RECAPTCHA_ENTERPRISE_SITE_KEY` ใน `firebase-config.js`
-   - ถ้าจะทดสอบในเครื่อง ใช้ [debug token](https://firebase.google.com/docs/app-check/web/debug-provider)
-
-ค่าใน `firebase-config.js` เป็นค่าสาธารณะของเว็บแอป ใส่ไว้ใน GitHub ได้ ความปลอดภัยมาจาก `firestore.rules` และ App Check
-
-## เปิดเป็นเว็บด้วย GitHub Pages
-
-1. ไปที่ repo นี้ แล้วเลือก Settings จากนั้นเลือก Pages
-2. ที่ Source เลือก **Deploy from a branch** แล้วเลือก branch `main` โฟลเดอร์ `/ (root)`
-3. รอสักครู่ เว็บจะอยู่ที่ `https://ชื่อผู้ใช้.github.io/aquarium-focus/`
-
-บนมือถือ เปิดเว็บแล้วเลือก "เพิ่มไปยังหน้าจอโฮม" จะได้ไอคอนไว้กดเปิดเหมือนแอป
-
-## รันในเครื่อง
-
-แอปโหลด Firebase แบบ ES module ถ้าเปิดไฟล์ตรงๆ (file://) จะใช้ไม่ได้ ต้องเปิดผ่านเซิร์ฟเวอร์ในเครื่อง
-
-```bash
-python3 -m http.server 8000
-# แล้วเปิด http://localhost:8000
-```
-
-อย่าลืมเพิ่ม `localhost` ใน Authorized domains ด้วย ปกติ Firebase ใส่ไว้ให้อยู่แล้ว
-
-## หมายเหตุ
-
-- **การจับเวลา:** เว็บแยกไม่ออกว่าผู้ใช้ล็อกจอหรือสลับไปแอปอื่น เลยมีโหมดเข้มงวด (ออกจากหน้าเกิน 10 วินาทีถือว่าแพ้) กับโหมดผ่อนปรน (นาฬิกาหยุดรอตอนไม่ได้อยู่หน้าแอป)
-- **ปลาและของแต่ง:** วาดด้วย SVG ทั้งหมด ไม่ใช้ไฟล์รูป
+HTML, CSS และ JavaScript ไฟล์เดียว ปลาและของแต่งวาดด้วย SVG ทั้งหมด ใช้ Firebase (Authentication, Firestore, AI Logic) สำหรับบัญชี การซิงก์ และ AI
