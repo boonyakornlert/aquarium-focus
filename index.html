@@ -712,7 +712,7 @@ $('#aiB').onclick=async()=>{const txt=$('#aiIn').value.trim();const msg=$('#aiMs
   msg.textContent='ได้ตาราง '+aiRes.length+' ช่วง รวม '+(aiRes.reduce((a,b)=>a+b.m,0)/60).toFixed(1)+' ชั่วโมง/สัปดาห์';
   const o=$('#aiOut');o.hidden=false;o.innerHTML=`<div style="max-height:240px;overflow:auto;margin-bottom:10px">${aiRes.map(e=>`<div class="ent"><span class="t">${esc(e.tm)}</span><span><span class="s">${esc(e.s)}</span><br><span class="m">${DAYS[e.d]} · ${e.m} นาที</span></span><span></span></div>`).join('')}</div><div class="row"><button class="btn" id="aiRep">ใช้แทนตารางเดิม</button><button class="btn ghost" id="aiAdd">เพิ่มต่อจากตารางเดิม</button></div>`;
   $('#aiRep').onclick=()=>{S.sch=aiRes;aiDone()};$('#aiAdd').onclick=()=>{S.sch=S.sch.concat(aiRes).slice(0,120);aiDone()};
- }catch(e){msg.textContent=e&&e.code==='rate_limited'?'ใช้ AI ถี่ไปนิด รอสักครู่แล้วลองใหม่':e&&e.code==='not_granted'?'ยังไม่ได้อนุญาตให้ใช้ AI':'จัดตารางไม่สำเร็จ ลองเขียนรายละเอียดเพิ่มแล้วกดอีกครั้ง'}
+ }catch(e){msg.textContent=e&&e.code==='billing'?'AI ยังใช้ไม่ได้ เจ้าของแอปต้องเปิด Billing ในโปรเจค Firebase ก่อน':e&&e.code==='rate_limited'?'ใช้ AI ถี่ไปนิด รอสักครู่แล้วลองใหม่':e&&e.code==='not_granted'?'ยังไม่ได้อนุญาตให้ใช้ AI':'จัดตารางไม่สำเร็จ ลองเขียนรายละเอียดเพิ่มแล้วกดอีกครั้ง'}
  $('#aiB').disabled=false};
 function aiDone(){save();renderPlan();$('#aiOut').hidden=true;$('#aiMsg').textContent='บันทึกตารางแล้ว';aiRes=null}
 
@@ -744,7 +744,7 @@ $('#sumB').onclick=async()=>{const m=$('#sumMsg');m.hidden=false;if(!sample){m.t
   const opts={modelTier:'default'};if(imgs.length)opts.images=imgs.slice(0,4);
   const r=normSum(await sample.json(prompt,opts));if(!r.sec.length)throw{code:'bad'};
   S.sum=r;save();renderSum();m.textContent=warn+'สรุปเสร็จแล้ว แบ่งเป็น '+r.sec.length+' ส่วน รวม '+r.sec.reduce((a,b)=>a+b.m,0)+' นาที';
- }catch(e){const c=e&&e.code;m.textContent=c==='warn'?warn:({empty:'วางเนื้อหาชีท หรือแนบรูปหรือไฟล์ก่อนนะ',noimg:'อุปกรณ์นี้ส่งรูปให้ AI ไม่ได้ ลองวางข้อความแทน',rate_limited:'ใช้ AI ถี่ไปนิด รอสักครู่แล้วลองใหม่',not_granted:'ยังไม่ได้อนุญาตให้ใช้ AI'}[c]||'สรุปไม่สำเร็จ ลองใหม่อีกครั้ง')}
+ }catch(e){const c=e&&e.code;m.textContent=c==='warn'?warn:({empty:'วางเนื้อหาชีท หรือแนบรูปหรือไฟล์ก่อนนะ',noimg:'อุปกรณ์นี้ส่งรูปให้ AI ไม่ได้ ลองวางข้อความแทน',rate_limited:'ใช้ AI ถี่ไปนิด รอสักครู่แล้วลองใหม่',not_granted:'ยังไม่ได้อนุญาตให้ใช้ AI',billing:'AI ยังใช้ไม่ได้ เจ้าของแอปต้องเปิด Billing ในโปรเจค Firebase ก่อน'}[c]||'สรุปไม่สำเร็จ ลองใหม่อีกครั้ง')}
  $('#sumB').disabled=false};
 function renderSum(){const o=$('#sumOut'),s=S.sum;if(!s||!Array.isArray(s.sec)||!s.sec.length){o.innerHTML='';return}const tot=s.sec.reduce((a,b)=>a+b.m,0);
  o.innerHTML=`<div class="card sec"><h3 class="ttl">${esc(s.t)}</h3><p class="mut" style="margin:4px 0 0">${s.sec.length} ส่วน · รวม ${tot} นาที</p>${s.ov.length?`<ul>${s.ov.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}<div class="row"><button class="btn sm" id="sumSch">ใส่ลงตารางวันนี้</button><button class="btn sm ghost" id="sumCp">คัดลอกสรุป</button><button class="btn sm ghost" id="sumClr">ล้าง</button></div></div>`+

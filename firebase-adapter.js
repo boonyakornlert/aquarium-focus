@@ -79,7 +79,8 @@ async function start() {
   });
   const errCode = (e) => {
     const m = String((e && (e.message || e.code)) || "");
-    if (/429|quota|rate|RESOURCE_EXHAUSTED/i.test(m)) return { code: "rate_limited", message: m };
+    if (/free tier is not available|billing/i.test(m)) return { code: "billing", message: m };
+    if (/\b429\b|quota|RESOURCE_EXHAUSTED|rate limit/i.test(m)) return { code: "rate_limited", message: m };
     if (/app-check|permission|403/i.test(m)) return { code: "not_granted", message: m };
     return { code: "error", message: m };
   };
@@ -91,7 +92,7 @@ async function start() {
     try {
       const r = await m.generateContent(parts);
       return r.response.text();
-    } catch (e) { throw errCode(e); }
+    } catch (e) { console.warn("AI", e); throw errCode(e); }
   }
   const sample = async (input, opts) => ({ text: await run("text", input, opts), truncated: false });
   sample.json = async (input, opts) => {
