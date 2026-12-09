@@ -4,7 +4,15 @@
 // ถ้าปล่อย FIREBASE_CONFIG เป็น null แอปยังใช้ได้ แต่ข้อมูลจะเก็บแค่ในเบราว์เซอร์เครื่องนั้น
 // และฟีเจอร์ AI กับเยี่ยมชมเพื่อนจะปิดไว้
 
-window.FIREBASE_CONFIG = null;
+window.FIREBASE_CONFIG = {
+  apiKey: "AIzaSyAepKUrYvpmXaji8_wcxbfe6JlOpDUVU2s",
+  authDomain: "aquarium-focus.firebaseapp.com",
+  projectId: "aquarium-focus",
+  storageBucket: "aquarium-focus.firebasestorage.app",
+  messagingSenderId: "334172031031",
+  appId: "1:334172031031:web:5d4ce333d60c28b7cd97b2",
+  measurementId: "G-Z8H6J1JN7S"
+};
 /* ตัวอย่าง:
 window.FIREBASE_CONFIG = {
   apiKey: "AIza...",
