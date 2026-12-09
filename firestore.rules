@@ -12,7 +12,7 @@ service cloud.firestore {
       allow read: if request.auth != null;
       allow delete: if request.auth != null && request.auth.uid == uid;
       allow create, update: if request.auth != null && request.auth.uid == uid
-        && request.resource.data.keys().hasOnly(['n', 'ts', 'bg', 't', 'c', 'u'])
+        && request.resource.data.keys().hasOnly(['n', 'ts', 'bg', 't', 'c', 'u', 'w', 'wm'])
         && request.resource.data.n is string && request.resource.data.n.size() <= 30
         && request.resource.data.ts is list && request.resource.data.ts.size() <= 8;
     }
