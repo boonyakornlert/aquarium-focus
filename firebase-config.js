@@ -25,7 +25,7 @@ window.FIREBASE_CONFIG = {
 */
 
 // reCAPTCHA Enterprise site key สำหรับ App Check (Firebase บังคับใช้กับ AI Logic)
-window.RECAPTCHA_ENTERPRISE_SITE_KEY = "";
+window.RECAPTCHA_ENTERPRISE_SITE_KEY = "6Ldmg0MuAAAAANRZeidhVy4ryLNRYUY4Xp1WagI1";
 
 // โมเดล Gemini ที่ใช้สรุปชีทและจัดตาราง
 window.GEMINI_MODEL = "gemini-3.8-flash";
