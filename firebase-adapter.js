@@ -33,7 +33,10 @@ async function start() {
 
   /* ---------- auth ---------- */
   const auth = authM.getAuth(app);
-  try { await authM.getRedirectResult(auth); } catch (e) { console.warn("redirect", e); }
+  // finishing a Google redirect sign-in can hang on some setups: never wait more than 4 s
+  try {
+    await Promise.race([authM.getRedirectResult(auth), new Promise((r) => setTimeout(r, 4000))]);
+  } catch (e) { console.warn("redirect", e); }
   const user = await new Promise((res) => {
     const off = authM.onAuthStateChanged(auth, (u) => { off(); res(u); });
   });
