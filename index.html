@@ -704,7 +704,7 @@ function renderDex(){const have={};S.fish.forEach(f=>have[f.sp]=(have[f.sp]||0)+
 
 /* ---------- codes ---------- */
 const hsh=s=>{let x=5381;for(const c of s)x=((x*33)^c.charCodeAt(0))>>>0;return x.toString(36)};
-const CODES={'4ibzxg':{coins:2000,fish:['cosmic','shark'],msg:'โค้ดพิเศษ: ปลาจักรวาล + ฉลาม + 2000 เหรียญ'},'1bqv0le':{coins:0,fish:['mud'],msg:'โค้ดพิเศษ: ปลาตีน'},'uc967h':{coins:0,fish:['mermaid','rainbow'],msg:'โค้ดพิเศษ: นางเงือก + ฉลามสายรุ้ง'},'7feib1':{coins:3000,fish:[],msg:'โค้ดพิเศษ: 3000 เหรียญ'},'xvc3e2':{coins:2500,fish:['?SECRET','?SECRET'],msg:'โค้ดพิเศษ: สุ่มปลาซีเคร็ต 2 ตัว + 2500 เหรียญ'},'1fcxj5':{coins:0,fish:['leviathan'],msg:'ปลาระดับเทพ! เลวีอาธาน ราชันย์มหาสมุทร'}};
+const CODES={'4ibzxg':{coins:2000,fish:['cosmic','shark'],msg:'โค้ดพิเศษ: ปลาจักรวาล + ฉลาม + 2000 เหรียญ'},'1bqv0le':{coins:0,fish:['mud'],msg:'โค้ดพิเศษ: ปลาตีน'},'uc967h':{coins:0,fish:['mermaid','rainbow'],msg:'โค้ดพิเศษ: นางเงือก + ฉลามสายรุ้ง'},'7feib1':{coins:3000,fish:[],msg:'โค้ดพิเศษ: 3000 เหรียญ'},'xvc3e2':{coins:2500,fish:['?SECRET','?SECRET'],msg:'โค้ดพิเศษ: สุ่มปลาซีเคร็ต 2 ตัว + 2500 เหรียญ'},'1fcxj5':{coins:0,fish:['leviathan'],msg:'ปลาระดับเทพ! เลวีอาธาน ราชันย์มหาสมุทร'},'7fcyuj':{coins:5000,fish:[],msg:'โค้ดพิเศษ: 5000 เหรียญ'}};
 $('#codeB').onclick=()=>{const raw=$('#codeIn').value.trim().toUpperCase().replace(/\s+/g,''),m=$('#codeMsg');m.hidden=false;if(!raw){m.textContent='ใส่โค้ดก่อนนะ';return}
  const k=hsh(raw),C=CODES[k];if(!Array.isArray(S.codes))S.codes=[];
  if(!C){m.textContent='โค้ดไม่ถูกต้อง ลองเช็คตัวสะกดอีกครั้ง';return}
